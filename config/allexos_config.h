@@ -2,7 +2,7 @@
 #define ALLEXOS_CONFIG_H
 
 // =========================================================================
-// === USER CONFIGURATION: The user only needs to edit this section. ===
+// === USER CONFIGURATION ===
 // =========================================================================
 
 // 1. Select the target hardware board.
@@ -29,10 +29,6 @@
 
 // 4. Enable or disable OS modules to save memory. (1 = Enabled, 0 = Disabled)
 // -------------------------------------------------------------------------
-#define OS_USE_MUTEX            1
-#define OS_USE_SEMAPHORE        1
-#define OS_USE_MESSAGE_QUEUE    1
-#define OS_USE_TIMER			1
 #define OS_USE_FPU              1
 
 // =========================================================================

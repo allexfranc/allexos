@@ -1,0 +1,17 @@
+<resources>
+    <string name="app_name">Allexos Monitor</string>
+    <string name="cpu">"CPU"</string>
+    <string name="memory">"Memory"</string>
+    <string name="stress_task">"Stress Task"</string>
+    <string name="main_memory">Main Memory</string>
+    <string name="fast_memory">Fast Memory</string>
+    <string name="id_name">[ID] Name</string>
+    <string name="usage_percent">Usage [%]</string>
+    <string name="total_size">Total Size</string>
+    <string name="used_size">Used Size</string>
+    <string name="free_size">Free Size</string>
+    <string name="largest_free_block">Largest Free Block</string>
+    <string name="num_used_blocks">Num. Used Blocks</string>
+    <string name="fragmentation">Fragmentation</string>
+    <string name="allexos">allexos_</string>
+</resources>

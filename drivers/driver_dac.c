@@ -6,8 +6,6 @@
 #include <libopencm3/stm32/dma.h>
 #include <libopencm3/cm3/nvic.h>
 
-// Prioridade 1 é muito agressiva e pode quebrar o RTOS. 
-// Usamos 6 para ser seguro (maior prioridade que tasks, menor que kernel critical).
 #define DMA_IRQ_PRIORITY 6
 
 void dac_timer_hw_init(uint32_t sample_rate_hz)
@@ -43,7 +41,6 @@ static void dma_hw_init(void)
 
     dma_set_priority(DMA1, DMA_STREAM5, DMA_SxCR_PL_VERY_HIGH);
     
-    // 16-bit data size (Half-Word) para Memória e Periférico
     dma_set_memory_size(DMA1, DMA_STREAM5, DMA_SxCR_MSIZE_16BIT);
     dma_set_peripheral_size(DMA1, DMA_STREAM5, DMA_SxCR_PSIZE_16BIT);
     
@@ -71,17 +68,13 @@ void driver_dac_pipeline_init(uint32_t sample_rate_hz)
 
 void driver_dac_pipeline_start(void* memory_address, uint32_t size)
 {
-    // assegura que o stream está desligado antes de reconfigurar
     dma_disable_stream(DMA1, DMA_STREAM5);
 
-    // limpa flags pendentes (HT/TC/FE/TE/...)
     dma_clear_interrupt_flags(DMA1, DMA_STREAM5, DMA_TCIF | DMA_HTIF | DMA_TEIF | DMA_DMEIF);
 
-    // configura endereço e tamanho
     dma_set_memory_address(DMA1, DMA_STREAM5, (uint32_t)memory_address);
     dma_set_number_of_data(DMA1, DMA_STREAM5, size);
 
-    // habilita Stream e Timer
     dma_enable_stream(DMA1, DMA_STREAM5);
     timer_enable_counter(TIM6);
 }

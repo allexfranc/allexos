@@ -16,11 +16,6 @@
 #include "task_monitor.h"
 #include "task_stress_test.h"
 
-/*DEBUG*/
-#include <libopencm3/stm32/rcc.h>
-#include <libopencm3/stm32/gpio.h>
-#include "driver_led.h"
-#include "board_config.h"
 
 /*
 USART3 PC10 (TX) PC11 (RX)
@@ -65,5 +60,5 @@ int main(void) {
 }
 
 void HardFault_Handler(void){
-	gpio_set(GPIOD, USER_LED_BLUE_PIN);
+
 }

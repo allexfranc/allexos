@@ -7,8 +7,16 @@ CC      := arm-none-eabi-gcc
 OBJCOPY := arm-none-eabi-objcopy
 
 # --- Ext Lib e Programmer config --- #
-LIBOPENCM3_DIR = C:/users/allex/documents/c-libs/libopencm3
-PROGRAMMER_CLI := "C:/Program Files/STMicroelectronics/STM32Cube/STM32CubeProgrammer/bin/STM32_Programmer_CLI.exe"
+
+# --- User Configuration ---
+# Set these paths to match your installation, or define them in your environment.
+# Example for Windows/MSYS2:
+# LIBOPENCM3_DIR = C:/users/allex/documents/c-libs/libopencm3
+# PROGRAMMER_CLI := "C:/Program Files/STMicroelectronics/STM32Cube/STM32CubeProgrammer/bin/STM32_Programmer_CLI.exe"
+
+LIBOPENCM3_DIR ?= ../libopencm3
+PROGRAMMER_CLI ?= STM32_Programmer_CLI
+
 FIRMWARE_BIN   := firmware.bin
 FLASH_ADDRESS  := 0x08000000
 
