@@ -11,26 +11,24 @@ OBJCOPY := arm-none-eabi-objcopy
 # --- User Configuration ---
 # Set these paths to match your installation, or define them in your environment.
 # Example for Windows/MSYS2:
-# LIBOPENCM3_DIR = C:/users/allex/documents/c-libs/libopencm3
-# PROGRAMMER_CLI := "C:/Program Files/STMicroelectronics/STM32Cube/STM32CubeProgrammer/bin/STM32_Programmer_CLI.exe"
 
-LIBOPENCM3_DIR ?= ../libopencm3
-PROGRAMMER_CLI ?= STM32_Programmer_CLI
-
+LIBOPENCM3_DIR = /Users/allexandresantos/Projects/allexos/c-libs/libopencm3
+PROGRAMMER_CLI := "/Applications/STMicroelectronics/STM32Cube/STM32CubeProgrammer/STM32CubeProgrammer.app/Contents/Resources/bin/STM32_Programmer_CLI"
 FIRMWARE_BIN   := firmware.bin
 FLASH_ADDRESS  := 0x08000000
 
 # --- Configuration (Read from user config files) ---
 # Read the target board name from the main config file.
-TARGET_BOARD := $(shell grep '^#define TARGET_BOARD' config/allexos_config.h | awk '{print $$3}')
+HASH := \#
+TARGET_BOARD := $(shell grep '^$(HASH)define TARGET_BOARD' config/allexos_config.h | awk '{print $$3}')
 BOARD_DIR    := bsp/$(TARGET_BOARD)
 
 # Get hardware facts from the board's BSP. This is now simple and reliable.
-RAM_SIZE   		:= $(shell grep '^#define CHIP_RAM_SIZE' $(BOARD_DIR)/board_config.h | awk '{print $$3}')
-FLASH_SIZE 		:= $(shell grep '^#define CHIP_FLASH_SIZE' $(BOARD_DIR)/board_config.h | awk '{print $$3}')
-STACK_SIZE 		:= $(shell grep '^#define OS_MSP_STACK_SIZE' config/allexos_config.h | awk '{print $$3}')
-USE_FPU			:= $(shell grep '^#define OS_USE_FPU' config/allexos_config.h | awk '{print $$3}')
-HAS_FAST_RAM := $(shell grep '^#define CHIP_HAS_FAST_RAM' $(BOARD_DIR)/board_config.h | awk '{print $$3}')
+RAM_SIZE   		:= $(shell grep '^$(HASH)define CHIP_RAM_SIZE' $(BOARD_DIR)/board_config.h | awk '{print $$3}')
+FLASH_SIZE 		:= $(shell grep '^$(HASH)define CHIP_FLASH_SIZE' $(BOARD_DIR)/board_config.h | awk '{print $$3}')
+STACK_SIZE 		:= $(shell grep '^$(HASH)define OS_MSP_STACK_SIZE' config/allexos_config.h | awk '{print $$3}')
+USE_FPU			:= $(shell grep '^$(HASH)define OS_USE_FPU' config/allexos_config.h | awk '{print $$3}')
+HAS_FAST_RAM := $(shell grep '^$(HASH)define CHIP_HAS_FAST_RAM' $(BOARD_DIR)/board_config.h | awk '{print $$3}')
 
 # --- Source Files & Paths ---
 SRC_DIRS     = kernel port/cortex-m drivers tasks $(BOARD_DIR)
@@ -44,7 +42,7 @@ OBJS  = $(SRCS:.c=.o)
 # --- Flags ---
 INCLUDES = $(foreach dir,$(INCLUDE_DIRS),-I$(dir))
 CFLAGS   = -mcpu=cortex-m4 -mthumb -nostdlib -g -Wall $(INCLUDES) -DSTM32F4
-LDFLAGS	 = 
+LDFLAGS	 =
 
 ifeq ($(USE_FPU), 1)
     FPU_FLAGS = -mfloat-abi=hard -mfpu=fpv4-sp-d16
@@ -54,7 +52,7 @@ endif
 
 ifeq ($(HAS_FAST_RAM), 1)
     # This board has fast RAM. Get its size.
-    FAST_RAM_SIZE := $(shell grep '^#define CHIP_FAST_RAM_SIZE' $(BOARD_DIR)/board_config.h | awk '{print $$3}')
+    FAST_RAM_SIZE := $(shell grep '^$(HASH)define CHIP_FAST_RAM_SIZE' $(BOARD_DIR)/board_config.h | awk '{print $$3}')
     LDFLAGS += -Wl,--defsym=FAST_RAM_LENGTH=$(FAST_RAM_SIZE)
 endif
 
