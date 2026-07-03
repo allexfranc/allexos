@@ -1,8 +1,6 @@
 #ifndef BSP_H
 #define BSP_H
 
-#include <stdint.h>
-
 /**
  * @brief Initializes all board-specific hardware.
  * * This is the main entry point for the BSP. It configures the system clock,

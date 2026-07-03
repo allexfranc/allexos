@@ -2,20 +2,12 @@
 #include "allexos_config.h"
 #include "board_config.h"
 #include "nvic.h"
+#include "clock.h"
+#include "systick.h"
 
 #if OS_USES_LIB_OPEN_CM3 == 1
 	#include <libopencm3/stm32/rcc.h> 
 #endif
-
-// SysTick registers
-#define SYST_CSR   (*((volatile uint32_t *)0xE000E010))
-#define SYST_RVR   (*((volatile uint32_t *)0xE000E014))
-#define SYST_CVR   (*((volatile uint32_t *)0xE000E018))
-
-
-void bsp_clock_init(void); // This function is implemented in clock.c
-
-static void bsp_systick_init(void);
 
 void bsp_init(void) {
 	// 0. Disable Global Interrupts!
@@ -44,11 +36,5 @@ void bsp_init(void) {
 
     // 3. Configure the SysTick timer to fire at the OS tick rate.
     //    This must happen AFTER the clock is configured.
-    bsp_systick_init();
-}
-
-static void bsp_systick_init(void) {
-    SYST_RVR = (OS_SYSTEM_CLOCK_HZ / OS_TICK_RATE_HZ) - 1;
-    SYST_CVR = 0;
-    SYST_CSR = 7;
+    systick_init();
 }

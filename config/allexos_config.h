@@ -10,6 +10,7 @@
 // -------------------------------------------------------------------------
 #define TARGET_BOARD    		stm32f407_discovery
 //#define TARGET_BOARD  stm32f401_nucleo
+//#define TARGET_BOARD  tm4c123g_launchpad
 
 
 // 2. Set the desired system clock speed for the application.
@@ -34,15 +35,8 @@
 // =========================================================================
 // === AUTOMATIC CONFIGURATION: Do not change anything below this line. ===
 // =========================================================================
-
-// Include the board-specific hardware configuration based on the user's selection.
-// This file contains the actual hardware facts like RAM/Flash size and crystal speed.
-#if TARGET_BOARD == stm32f407_discovery
-    #include "board_config.h" // The path is now removed
-#elif TARGET_BOARD == stm32f401_nucleo
-    #include "board_config.h" // The path is now removed
-#else
-    #error "No valid TARGET_BOARD selected in allexos_config.h"
+#ifndef TARGET_BOARD
+    #error "ERROR: No target board defined in allexos_config.h"
 #endif
 
 

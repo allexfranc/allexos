@@ -4,8 +4,8 @@ ENTRY(Reset_Handler)
 /* Memory Regions */
 MEMORY
 {
-  FLASH (rx) : ORIGIN = 0x08000000, LENGTH = FLASH_LENGTH
-  RAM (rwx)  : ORIGIN = 0x20000000, LENGTH = RAM_LENGTH
+  FLASH (rx) : ORIGIN = 0x08000000, LENGTH = 512K
+  RAM (rwx)  : ORIGIN = 0x20000000, LENGTH = 96K
 }
 
 /* Define a symbol for the stack size, passed from the Makefile */
