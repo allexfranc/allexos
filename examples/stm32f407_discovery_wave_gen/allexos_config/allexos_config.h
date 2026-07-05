@@ -5,21 +5,13 @@
 // === USER CONFIGURATION ===
 // =========================================================================
 
-// 1. Select the target hardware board.
-//    Uncomment the line for the board you are building for.
-// -------------------------------------------------------------------------
-#define TARGET_BOARD    		stm32f407_discovery
-//#define TARGET_BOARD  stm32f401_nucleo
-//#define TARGET_BOARD  tm4c123g_launchpad
-
-
-// 2. Set the desired system clock speed for the application.
+// 1. Set the desired system clock speed for the application.
 //    The BSP for the selected board will validate if this speed is possible.
 // -------------------------------------------------------------------------
 #define OS_SYSTEM_CLOCK_HZ  	168000000
 
 
-// 3. Configure OS features and limits.
+// 2. Configure OS features and limits.
 // -------------------------------------------------------------------------
 #define OS_MAX_TASKS            32      // Maximum number of tasks the OS can manage.
 #define OS_TICK_RATE_HZ         1000    // Frequency of the OS tick interrupt (1000 = 1ms).
@@ -28,17 +20,13 @@
 #define OS_MSP_STACK_SIZE		4096	// 4KB stack size as default
 #define OS_USES_LIB_OPEN_CM3	1		// Uses the libopencm3
 
-// 4. Enable or disable OS modules to save memory. (1 = Enabled, 0 = Disabled)
+// 3. Enable or disable OS modules to save memory. (1 = Enabled, 0 = Disabled)
 // -------------------------------------------------------------------------
 #define OS_USE_FPU              1
 
 // =========================================================================
 // === AUTOMATIC CONFIGURATION: Do not change anything below this line. ===
 // =========================================================================
-#ifndef TARGET_BOARD
-    #error "ERROR: No target board defined in allexos_config.h"
-#endif
-
 
 // --- Compile-time checks for user settings ---
 #if OS_MAX_TASKS > 255
