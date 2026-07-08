@@ -21,8 +21,7 @@
 #define USER_BUTTON_SW1_PIN             GPIO4
 #define USER_BUTTON_SW2_PIN             GPIO0
 
-// --- Core Architecture Facts (Cortex-M4) ---
-// The TM4C123GXL series uses 4 bits for NVIC priority levels.
-#define NVIC_PRIO_BITS              4
+// The TM4C123GXL series uses 3 bits for NVIC priority levels.
+#define NVIC_PRIO_BITS              3
 
 #endif // BOARD_CONFIG_H

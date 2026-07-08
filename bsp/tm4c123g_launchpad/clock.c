@@ -2,6 +2,8 @@
 #include "allexos_config.h"
 #include "board_config.h"
 #include "driverlib/rom.h"
+#include "driverlib/sysctl.h"
+#include "inc/hw_memmap.h"
 
 void bsp_clock_init(void) {
 	

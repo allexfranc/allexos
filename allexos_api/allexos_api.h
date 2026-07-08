@@ -28,9 +28,11 @@ void allexos_add_task(void (*task_func)(void), uint32_t stack_size, const char* 
 	scheduler_add_task(task_func, stack_size, task_name, priority);
 }
 
-void allexos_add_fast_task(void (*task_func)(void), uint32_t stack_size, const char* task_name, os_priority_t priority){
-	scheduler_add_fast_task(task_func, stack_size, task_name, priority);
-}
+#if CHIP_HAS_FAST_RAM == 1	
+	void allexos_add_fast_task(void (*task_func)(void), uint32_t stack_size, const char* task_name, os_priority_t priority){
+		scheduler_add_fast_task(task_func, stack_size, task_name, priority);
+	}
+#endif	
 
 void allexos_start(){
 	scheduler_start();
