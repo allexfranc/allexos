@@ -43,6 +43,8 @@ void nvic_init(void) {
     // --- 2. Set Core Exception Priorities ---
     // The priority value (0-15) must be shifted into the most significant
     // bits of the 8-bit hardware priority register.
+    // Manufacturers uses a subset of these 8 bits, STM uses 4 and TivaC uses 3 for example
+    // when you set, they must be aligned to the right, i.e. MSB aligned.
     const uint8_t prio_shift = (8 - NVIC_PRIO_BITS);
 
     // Calculate the final 8-bit value for each priority

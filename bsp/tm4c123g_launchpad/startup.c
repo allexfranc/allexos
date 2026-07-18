@@ -18,6 +18,9 @@ void DebugMon_Handler(void)         __attribute__((weak, alias("Default_Handler"
 void PendSV_Handler(void)           __attribute__((weak, alias("Default_Handler")));
 void SysTick_Handler(void)          __attribute__((weak, alias("Default_Handler")));
 
+// External Pheriferic Handlers
+void ADCSeq3Handler(void)           __attribute__((weak, alias("Default_Handler")));
+
 __attribute__((section(".vectors")))
 const uint32_t vector_table[] = {
     (uint32_t)&_estack,                       // Stack pointer MSP
@@ -49,10 +52,10 @@ const uint32_t vector_table[] = {
     (uint32_t) Default_Handler,                      // PWM Generator 1
     (uint32_t) Default_Handler,                      // PWM Generator 2
     (uint32_t) Default_Handler,                      // Quadrature Encoder 0
-    (uint32_t) Default_Handler,                      // ADC Sequence 0
-    (uint32_t) Default_Handler,                      // ADC Sequence 1
-    (uint32_t) Default_Handler,                      // ADC Sequence 2
-    (uint32_t) Default_Handler,                      // ADC Sequence 3
+    (uint32_t) Default_Handler,                      // ADC0 Sequence 0
+    (uint32_t) Default_Handler,                      // ADC0 Sequence 1
+    (uint32_t) Default_Handler,                      // ADC0 Sequence 2
+    (uint32_t) ADCSeq3Handler,                       // ADC0 Sequence 3
     (uint32_t) Default_Handler,                      // Watchdog timer
     (uint32_t) Default_Handler,                      // Timer 0 subtimer A
     (uint32_t) Default_Handler,                      // Timer 0 subtimer B

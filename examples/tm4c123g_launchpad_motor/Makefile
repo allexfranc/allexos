@@ -23,7 +23,7 @@ STACK_SIZE        := $(shell grep '^$(HASH)define OS_MSP_STACK_SIZE' $(CONFIG_FI
 USE_FPU           := $(shell grep '^$(HASH)define OS_USE_FPU' $(CONFIG_FILE) | awk '{print $$3}')
 
 # --- Source Files & Paths ---
-APP_SRC_DIRS		= drivers tasks 
+APP_SRC_DIRS		= drivers tasks drivers/ti
 APP_SRCS			= main.c $(foreach dir, $(APP_SRC_DIRS), $(wildcard $(dir)/*.c))
 APP_INCLUDE_DIRS 	= allexos_config $(APP_SRC_DIRS) $(TIVAWARE_DIR)
 APP_CFLAGS 			= -DTARGET_IS_TM4C123_RB1 -DPART_TM4C123GH6PM
