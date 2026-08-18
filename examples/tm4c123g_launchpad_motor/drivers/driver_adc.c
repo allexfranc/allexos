@@ -1,5 +1,9 @@
+//=== C libs ===
 #include <stdint.h>
 #include <stdbool.h>
+#include <stddef.h>
+//=== TI Libs ===
+#include "driverlib/rom_map.h"
 #include "inc/hw_memmap.h"
 #include "inc/hw_ints.h"
 #include "driverlib/sysctl.h"
@@ -7,16 +11,25 @@
 #include "driverlib/adc.h"
 #include "driverlib/interrupt.h"
 #include "driverlib/rom.h"
-
+//=== allexOS Libs
 #include "driver_adc.h"
 #include "nvic.h"
 
+//=== Enable ADC on PE0 ===
 /*
 // Position 17 on the Peripheral Interrupts (IRQs) part of the vector table 
 // vector table  = Core Interrupts + Peripheral Interrupts
 */
-#define ADCSeq3Handler_IRQ_NUMBER   17
-#define ADC_PRIORITY                4 // TivaC has only 8 (0-7) priority levels!!!!
+#define ADCSeq3Handler_IRQ_NUMBER       17
+#define ADC_NVIC_PRIORITY               4 // TivaC has only 8 (0-7) priority levels!!!!
+
+static void (*adc_callback_interrupt_ptr)(void) = NULL;
+
+void ADCSeq3Handler(void){
+    if(*adc_callback_interrupt_ptr != NULL){
+        adc_callback_interrupt_ptr();
+    }
+}
 
 void driver_adc_init(void){
     //
@@ -92,10 +105,26 @@ void driver_adc_init(void){
     //
     // Set the NVIC priority using allexos kernel nvic functions
     //
-    nvic_set_priority(ADCSeq3Handler_IRQ_NUMBER, ADC_PRIORITY);
+    nvic_set_priority(ADCSeq3Handler_IRQ_NUMBER, ADC_NVIC_PRIORITY);
 
     //
     // Enable the interrupt for ADC0 sequence 3 on the processor (NVIC).
     //
     ROM_IntEnable(INT_ADC0SS3);
+}
+
+void driver_adc_trigger_conversion(void) {
+    MAP_ADCProcessorTrigger(ADC0_BASE, 3);
+}
+
+void driver_adc_interrupt_clear(void){
+    MAP_ADCIntClear(ADC0_BASE, 3);
+}
+
+void driver_adc_get_raw_value(uint32_t* pui32ADC0Value) {
+    MAP_ADCSequenceDataGet(ADC0_BASE, 3, pui32ADC0Value);
+}
+
+void driver_adc_register_interrupt_callback(void (*callback)(void)){
+    adc_callback_interrupt_ptr = callback;
 }

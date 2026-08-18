@@ -15,8 +15,9 @@
 
 #include "inc/hw_memmap.h"
 
+//=== UART -> PA0, PA1 ===
 
-void driver_init_uart(uint32_t baud_rate){
+void driver_uart_init(uint32_t baud_rate){
     //
     // Enable the GPIO Peripheral used by the UART.
     //

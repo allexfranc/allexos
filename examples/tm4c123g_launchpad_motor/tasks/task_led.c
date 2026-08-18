@@ -5,35 +5,35 @@
 
 void task_led_red(void){
     while(1){
-        set_red_state(false);
+        driver_leds_set_red_state(false);
         scheduler_task_sleep_ms(1000);
-        set_red_state(true);
+        driver_leds_set_red_state(true);
         scheduler_task_sleep_ms(1000);
-        set_red_state(false);
+        driver_leds_set_red_state(false);
         scheduler_task_sleep_ms(3000);
     }
 }
 
 void task_led_green(void){
     while(1){
-        set_green_state(false);
+        driver_leds_set_green_state(false);
         scheduler_task_sleep_ms(3000);
-        set_green_state(true);
+        driver_leds_set_green_state(true);
         scheduler_task_sleep_ms(1000);
-        set_green_state(false);
+        driver_leds_set_green_state(false);
         scheduler_task_sleep_ms(1000);
     }
 }
 
 void task_led_blue(void){
     while(1){
-        set_blue_state(true);
+        driver_leds_set_blue_state(true);
         scheduler_task_sleep_ms(1000);
-        set_blue_state(false);
+        driver_leds_set_blue_state(false);
         scheduler_task_sleep_ms(1000);
-        set_blue_state(true);
+        driver_leds_set_blue_state(true);
         scheduler_task_sleep_ms(1000);
-        set_blue_state(false);
+        driver_leds_set_blue_state(false);
         scheduler_task_sleep_ms(2000);
     }
 }

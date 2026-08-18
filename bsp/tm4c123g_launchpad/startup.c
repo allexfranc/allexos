@@ -20,22 +20,23 @@ void SysTick_Handler(void)          __attribute__((weak, alias("Default_Handler"
 
 // External Pheriferic Handlers
 void ADCSeq3Handler(void)           __attribute__((weak, alias("Default_Handler")));
+void GPIOF_Handler(void)            __attribute__((weak, alias("Default_Handler")));
 
 __attribute__((section(".vectors")))
 const uint32_t vector_table[] = {
-    (uint32_t)&_estack,                       // Stack pointer MSP
-    (uint32_t)Reset_Handler,        // 1: Reset
-    (uint32_t)NMI_Handler,          // 2: Non-Maskable Interrupt
-    (uint32_t)HardFault_Handler,    // 3: Hard Fault
-    (uint32_t)MemManage_Handler,    // 4: Memory Management Fault
-    (uint32_t)BusFault_Handler,     // 5: Bus Fault
-    (uint32_t)UsageFault_Handler,   // 6: Usage Fault
-    0, 0, 0, 0,                     // 7-10: Reserved
-    (uint32_t)SVC_Handler,          // 11: Supervisor Call
-    (uint32_t)DebugMon_Handler,     // 12: Debug Monitor
-    0,                              // 13: Reserved
-    (uint32_t)PendSV_Handler,       // 14: Pendable Service
-    (uint32_t)SysTick_Handler,      // 15: System Tick Timer
+    (uint32_t)&_estack,                         // Stack pointer MSP
+    (uint32_t)Reset_Handler,                    // 1: Reset
+    (uint32_t)NMI_Handler,                      // 2: Non-Maskable Interrupt
+    (uint32_t)HardFault_Handler,                // 3: Hard Fault
+    (uint32_t)MemManage_Handler,                // 4: Memory Management Fault
+    (uint32_t)BusFault_Handler,                 // 5: Bus Fault
+    (uint32_t)UsageFault_Handler,               // 6: Usage Fault
+    0, 0, 0, 0,                                 // 7-10: Reserved
+    (uint32_t)SVC_Handler,                      // 11: Supervisor Call
+    (uint32_t)DebugMon_Handler,                 // 12: Debug Monitor
+    0,                                          // 13: Reserved
+    (uint32_t)PendSV_Handler,                   // 14: Pendable Service
+    (uint32_t)SysTick_Handler,                  // 15: System Tick Timer
 
     // --- Peripheral Interrupts (IRQs) ---
     (uint32_t) Default_Handler,                      // GPIO Port A
@@ -68,7 +69,7 @@ const uint32_t vector_table[] = {
     (uint32_t) Default_Handler,                      // Analog Comparator 2
     (uint32_t) Default_Handler,                      // System Control (PLL, OSC, BO)
     (uint32_t) Default_Handler,                      // FLASH Control
-    (uint32_t) Default_Handler,                      // GPIO Port F
+    (uint32_t) GPIOF_Handler,                        // GPIO Port F
     (uint32_t) Default_Handler,                      // GPIO Port G
     (uint32_t) Default_Handler,                      // GPIO Port H
     (uint32_t) Default_Handler,                      // UART2 Rx and Tx
