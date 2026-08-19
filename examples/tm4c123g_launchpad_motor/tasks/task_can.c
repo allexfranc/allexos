@@ -7,10 +7,10 @@
 #include "shared_objects.h"
 
 
-typedef struct {
+typedef struct __attribute__((packed)) {
     uint16_t rpm;
     bool is_motor_on;
-} can_audio_payload_t;
+} can_audio_payload_t; // maked the compiler not use byte padding, guaranteeing 3 bytes.
 
 can_audio_payload_t can_audio_payload;
 
