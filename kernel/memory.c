@@ -49,6 +49,7 @@ static void free_list_remove(block_t* block_to_remove){
 void memory_init(void){
 	block_t *block = (block_t*) &_heap_start;
 	block->size = (uint32_t)&_heap_end - (uint32_t)&_heap_start;
+	block->size = block->size & ~7;
 	block->free = 1;
 	block->next = NULL;
 	block->prev = NULL;
@@ -63,7 +64,7 @@ void *memory_alloc(size_t size){
 
 	size_t footer_size = sizeof(size_t);
 	size_t header_size = sizeof(block_t);
-	uint32_t header_footer_size = header_size	+ footer_size;
+	uint32_t header_footer_size = (header_size + footer_size + 7) & ~7; //Align 8 ARM required
 	block_t *current = free_list_head;
 	uint8_t min_block_size = 16;
 	

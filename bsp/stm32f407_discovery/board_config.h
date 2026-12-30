@@ -9,9 +9,6 @@
 #define CHIP_HAS_FAST_RAM			1
 #define CHIP_FAST_RAM_SIZE			65536
 // --- Board-Specific Hardware Facts ---
-// The Discovery board uses an 8MHz external crystal (HSE)
-#define EXTERNAL_CRYSTAL_HZ     	8000000
-
 // The user-controllable LEDs are on port D
 #define USER_LED_PORT           	GPIOD
 #define USER_LED_GREEN_PIN      	GPIO12

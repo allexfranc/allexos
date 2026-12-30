@@ -175,7 +175,7 @@ task_t* scheduler_add_task(void (*task_func)(void), uint32_t stack_size, const c
 	if (stack_size < OS_MIN_STACK_SIZE) {
 		stack_size = OS_MIN_STACK_SIZE; //Ensures minimum size
 	}
-	stack_size = (stack_size + 3) & ~3; //assures its a multiple of 4 =0, always ends in 00
+	stack_size = (stack_size + 7) & ~7; //Align 8
 	void *task_stack = memory_alloc(stack_size);
 	if(task_stack == NULL){
 		return NULL;
@@ -222,7 +222,7 @@ task_t* scheduler_add_task(void (*task_func)(void), uint32_t stack_size, const c
 		if (stack_size < OS_MIN_STACK_SIZE) {
 			stack_size = OS_MIN_STACK_SIZE; //Ensures minimum size
 		}
-		stack_size = (stack_size + 3) & ~3; //assures its a multiple of 4 =0, always ends in 00
+		stack_size = (stack_size + 7) & ~7; //assures its a multiple of 4 =0, always ends in 00
 		void *task_stack = fast_memory_alloc(stack_size);
 		if(task_stack == NULL){
 			return NULL;
